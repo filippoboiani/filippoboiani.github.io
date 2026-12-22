@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filippo's apps</title>
+<meta name="description" content="Apps and games by Filippo Boiani.">
+<style>
+  :root { color-scheme: light dark; --bg: #f1f4f8; --ink: #17203d; --soft: #505a78; --line: #c9d1df; --accent: #3346c4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #11162a; --ink: #edf0f8; --soft: #a5aeca; --line: #333c5c; --accent: #aab6ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 56px 20px 40px; max-width: 1040px; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; }
+  h2 { margin: 56px 0 18px; font-size: 1.35rem; letter-spacing: -0.015em; }
+  h3 { margin: 14px 0 2px; font-size: 1.2rem; }
+  p { margin: 0; }
+  header p { margin-top: 10px; font-size: 1.15rem; color: var(--soft); }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  article { position: relative; }
+  article a { text-decoration: none; }
+  article a::after { content: ""; position: absolute; inset: 0; }
+  article:hover a { color: var(--accent); text-decoration: underline; }
+  article a:focus-visible { outline: none; }
+  article:focus-within { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 12px; }
+  article:first-child { grid-column: 1 / -1; }
+  small { font-size: 0.9rem; color: var(--soft); }
+  ul { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 220px 1fr; gap: 2px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  footer { margin-top: 56px; }
+  @media (max-width: 640px) { .cards, li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Filippo Boiani</h1>
+  <p>Apps and games I build.</p>
+</header>
+<main>
+  <h2>Open now</h2>
+  <div class="cards">
+    <article>
+      <img src="img/pannolato.jpg" width="1280" height="800" alt="">
+      <h3><a href="https://filippoboiani.github.io/pannolato-releases/">Pannolato</a></h3>
+      <p>Indoor cycling with a 3D ride through Emilia-Romagna.</p>
+      <small>macOS and Windows, needs an access code</small>
+    </article>
+    <article>
+      <img src="img/claudio-plants.jpg" width="1280" height="800" alt="">
+      <h3><a href="https://claudioplants.web.app">Claudio Plants</a></h3>
+      <p>Plant care for gardens you share with family and friends.</p>
+      <small>Web, with a demo you can try</small>
+    </article>
+    <article>
+      <img src="img/santa-village.jpg" width="1280" height="800" alt="">
+      <h3><a href="santa-village/">Santa's Living Village</a></h3>
+      <p>An animated 3D Christmas village for the living room TV.</p>
+      <small>Web, best on a desktop browser</small>
+    </article>
+  </div>
+  <h2>Party games</h2>
+  <p>These run on a laptop at home, and phones join over Wi-Fi. They are not online.</p>
+  <ul>
+    <li><strong>House Quiz Night</strong> <span>Trivia with a TV, a host console and team phones.</span></li>
+    <li><strong>Sovietopoly</strong> <span>Survive Russian history, from the Tsar to Putin.</span></li>
+    <li><strong>Cooking Chaos</strong> <span>One shared kitchen. Each phone controls a chef.</span></li>
+    <li><strong>Bowling</strong> <span>Swipe the phone to throw the ball.</span></li>
+    <li><strong>Shooting Gallery</strong> <span>Tilt the phone to aim, tap to fire.</span></li>
+  </ul>
+  <h2>In progress</h2>
+  <ul>
+    <li><strong>Perilous Path</strong> <span>Remember where the bombs are, then draw a safe path.</span></li>
+  </ul>
+</main>
+<footer><a href="https://github.com/filippoboiani">GitHub</a></footer>
+</body>
+</html>

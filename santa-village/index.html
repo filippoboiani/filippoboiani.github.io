@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa’s Living Village</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 27 17h-5l7 9H3l7-9H5z' fill='%232f8059'/><circle cx='16' cy='4' r='3' fill='%23ffc46b'/></svg>">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "./js/details.js": "./js/details.js?v=2" } }</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="Animated Christmas village with a toy workshop, a bakery, reindeer stables, a skating rink, Santa’s house, a winter fair, a railway station, a flying sleigh and an ice palace"></canvas>
+  <div id="vignette"></div>
+
+  <div id="dock">
+    <nav id="nav" class="glass" aria-label="Places in the village"></nav>
+    <button id="resume" class="glass" hidden>Resume tour</button>
+    <button id="fullscreen" class="glass">Full screen</button>
+  </div>
+
+  <section id="player" class="glass" aria-label="Music">
+    <div class="track">
+      <p id="p-title"></p>
+      <p id="p-artist"></p>
+    </div>
+    <div class="transport">
+      <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4.5v15L20 12z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+      <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button>
+      <input type="range" id="volume" min="0" max="100" aria-label="Volume">
+    </div>
+    <div class="sources">
+      <button id="ambient" aria-pressed="false">Cozy sounds</button>
+      <button id="playlist">Christmas playlist</button>
+      <button id="connect">Connect Spotify</button>
+    </div>
+    <p id="p-status" role="status"></p>
+  </section>
+
+  <div id="pill" aria-hidden="true"><span id="pill-title"></span> <span id="pill-artist"></span></div>
+
+  <dialog id="setup" aria-labelledby="setup-h">
+    <form id="setup-form" method="dialog">
+      <h1 id="setup-h">Connect Spotify</h1>
+      <p id="host-warning" hidden>Spotify does not accept “localhost”. <a id="host-link">Open this page at 127.0.0.1</a> first.</p>
+      <ol>
+        <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify developer dashboard</a> and create an app. Choose Web API and Web Playback SDK.</li>
+        <li>Add this redirect URI to the app, exactly as written:
+          <span class="copyline"><code id="redirect"></code><button type="button" id="copy">Copy</button></span></li>
+        <li>Copy the app’s Client ID and paste it here.</li>
+      </ol>
+      <label for="client-id">Client ID</label>
+      <input id="client-id" autocomplete="off" spellcheck="false" pattern="\s*[0-9a-fA-F]{32}\s*" title="A Client ID has 32 letters and digits" required>
+      <label for="playlist-uri">Christmas playlist, as a link or URI</label>
+      <input id="playlist-uri" autocomplete="off" spellcheck="false" required>
+      <p class="note">Playback in this page needs Spotify Premium.</p>
+      <div class="actions">
+        <button type="submit" class="primary">Save and connect</button>
+        <button type="button" id="disconnect" hidden>Disconnect</button>
+        <button type="button" id="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
