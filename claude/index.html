@@ -13,52 +13,75 @@
 <header class="top">
   <a href="../">Filippo's apps</a>
   <h1>Claude Code cheatsheet</h1>
-  <p>Read the bold lines first. Open a tip when you want the details.</p>
+  <p>Start with the chart to see what costs tokens. Then use the tips below as a reference.</p>
 </header>
 
 <main>
 <section class="lab" id="simulator" aria-labelledby="sim-h">
-  <h2 id="sim-h">What Claude reads each time you press Enter</h2>
-  <p>Claude has no memory between messages. Each one sends the whole session again. Text that did not change comes from the <b>cache</b> at a low price. The rest costs the full price. Try it.</p>
-  <div class="bar" id="bar" role="img"></div>
-  <ul class="key"><li class="k-hot">Full price on the next message</li><li class="k-ok">From the cache</li></ul>
-  <div class="acts" id="acts">
-    <button data-a="send" class="main">Send a message</button>
-    <button data-a="log">Read a huge log</button>
-    <button data-a="agent">Let a subagent read it</button>
-    <button data-a="model">Switch model</button>
-    <button data-a="wait">Take a 2-hour break</button>
-    <button data-a="rewind">/rewind</button>
-    <button data-a="compact">/compact</button>
-    <button data-a="clear">/clear</button>
-    <button data-a="reset" class="quiet">Start over</button>
+  <div class="sim-top">
+    <p class="badge">Interactive: click the buttons</p>
+    <h2 id="sim-h">What Claude reads each time you press Enter</h2>
+    <p>Claude has no memory between messages, so each message sends the whole session again. The chart shows that session. A long session costs more, but text that Claude read recently comes from the <b>cache</b> at a low price.</p>
   </div>
-  <p id="say" aria-live="polite"></p>
-  <p class="note">The token numbers are examples. Your real ones are in <code>/context</code> and <code>/usage</code>.</p>
+
+  <h3>The session now</h3>
+  <p class="how">Each block is a piece of text. A wider block has more tokens, and a token is a small piece of a word. The colour is the price.</p>
+  <div class="bar" id="bar" role="img"></div>
+  <ul class="key"><li class="k-hot">Orange: full price</li><li class="k-ok">Green: low price, from the cache</li></ul>
+  <p class="next">Your next message reads <b id="n-full"></b> at full price and <b id="n-ok"></b> from the cache.</p>
+
+  <h3>Do something and watch the blocks</h3>
+  <div class="moves" id="acts">
+    <div role="group" aria-labelledby="m1"><p id="m1">Work</p>
+      <button data-a="send" class="main">Send a message</button>
+      <button data-a="log">Read a huge log</button>
+      <button data-a="agent">Let a subagent read it</button></div>
+    <div role="group" aria-labelledby="m2"><p id="m2">Lose the cache</p>
+      <button data-a="model">Switch model</button>
+      <button data-a="wait">Take a 2-hour break</button></div>
+    <div role="group" aria-labelledby="m3"><p id="m3">Make it smaller</p>
+      <button data-a="rewind">/rewind</button>
+      <button data-a="compact">/compact</button>
+      <button data-a="clear">/clear</button></div>
+  </div>
+  <div class="result"><p id="say" aria-live="polite"></p><button data-a="reset" id="reset" class="quiet">Start over</button></div>
+
+  <details class="legend"><summary>What is in each block?</summary>
+    <dl>
+      <dt>Claude's setup</dt><dd>The instructions and tools that come with Claude Code. You do not write these.</dd>
+      <dt>Your rules</dt><dd>Your CLAUDE.md files. They are in every session.</dd>
+      <dt>Chat so far</dt><dd>Your messages, the answers, and every file or log that Claude read.</dd>
+      <dt>New</dt><dd>What was added after the last message. It always costs the full price once.</dd>
+    </dl>
+    <p>The numbers are examples. See your real ones with <code>/context</code> and <code>/usage</code>.</p></details>
 </section>
 
-<div class="tools">
-  <label for="q">Search tips</label>
-  <input id="q" type="search" placeholder="cache, skill, plan" autocomplete="off">
-  <div class="levels" role="group" aria-label="Show tips for">
-    <button data-level="all" aria-pressed="true">All</button>
-    <button data-level="start" aria-pressed="false">Day one</button>
-    <button data-level="daily" aria-pressed="false">Every day</button>
-    <button data-level="power" aria-pressed="false">Advanced</button>
-  </div>
-  <button id="expand">Open all</button>
-  <span id="count" aria-live="polite"></span>
-</div>
+<h2 class="big" id="tips">Tips and rules</h2>
+<p class="lead">Each line is one tip. Click it for the reason and an example. New to Claude? Choose “Day one” and read only those.</p>
 
 <div class="cols">
-<nav aria-label="Topics">
+<aside class="side">
+  <div class="tools">
+    <label for="q">Search tips</label>
+    <input id="q" type="search" placeholder="cache, skill, plan" autocomplete="off">
+    <p id="lv">Show</p>
+    <div class="levels" role="group" aria-labelledby="lv">
+      <button data-level="all" aria-pressed="true">All tips</button>
+      <button data-level="start" aria-pressed="false">Day one</button>
+      <button data-level="daily" aria-pressed="false">Every day</button>
+      <button data-level="power" aria-pressed="false">Advanced</button>
+    </div>
+    <div class="sum"><span id="count" aria-live="polite"></span><button id="expand" class="quiet">Open all</button></div>
+  </div>
+  <nav aria-label="Topics">
   <a href="#first-day">First day</a><a href="#prompts">Prompts</a><a href="#rules">Rules: CLAUDE.md</a><a href="#skills">Skills and plugins</a><a href="#tokens">Tokens and cost</a><a href="#cache">Cache</a><a href="#compact">Compact and clear</a><a href="#plans">Plans and subagents</a><a href="#checkups">Checkups</a><a href="#proof">Proof and safety</a><a href="#commands">Commands</a>
 </nav>
+</aside>
 <div class="topics">
 
 <section class="topic" id="first-day">
   <h2>First day</h2>
-  <p>Do these in order. The page remembers your ticks in this browser.</p>
+  <p class="what keep">Do these in order. The page remembers your ticks in this browser.</p>
   <ol id="first" class="keep">
     <li><label><input type="checkbox"> <span>Install it. Use the <a href="https://claude.com/download">desktop app</a>, or run this in a terminal on macOS or Linux:</span></label><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></li>
     <li><label><input type="checkbox"> <span>Open a project folder and start <code>claude</code>. Ask: “What does this project do?”</span></label></li>
@@ -74,6 +97,7 @@
 
 <section class="topic" id="prompts">
   <h2>Prompts</h2>
+  <p class="what">How to ask, so that Claude gets it right the first time.</p>
   <details class="tip" data-level="start" id="t-specific"><summary>Name the place, the symptom and what “fixed” looks like.</summary>
     <p>Claude reads your code well. It cannot read your mind. A specific prompt also reads fewer files, so it costs less.</p>
     <p>Instead of “fix the login bug”:</p>
@@ -93,6 +117,7 @@
 
 <section class="topic" id="rules">
   <h2>Rules: CLAUDE.md and AGENTS.md</h2>
+  <p class="what">What Claude should know in every session, and where to write it.</p>
   <details class="tip" data-level="start" id="t-claudemd"><summary>CLAUDE.md is the note that Claude reads at the start of every session.</summary>
     <table><tr><th>File</th><th>Applies to</th></tr>
     <tr><td><code>~/.claude/CLAUDE.md</code></td><td>You, in all projects</td></tr>
@@ -123,6 +148,7 @@ paths:
 
 <section class="topic" id="skills">
   <h2>Skills and plugins</h2>
+  <p class="what">Recipes for jobs that you repeat.</p>
   <details class="tip" data-level="start" id="t-skill"><summary>A skill is a recipe that Claude opens only when it needs it.</summary>
     <p>Claude always sees the name and description. It reads the full text only for a matching task. So a long recipe belongs in a skill, not in CLAUDE.md.</p>
     <p>Run a skill yourself with <code>/name</code>. See the list with <code>/skills</code>.</p></details>
@@ -159,6 +185,7 @@ disable-model-invocation: true
 
 <section class="topic" id="tokens">
   <h2>Tokens and cost</h2>
+  <p class="what">Habits that make your limit last longer.</p>
   <details class="tip" data-level="start" id="t-clear"><summary>New task? Type /clear.</summary>
     <p>This is the best habit of all. Without it, every message about task four also pays for tasks one, two and three. Use <code>/resume</code> to go back to an old session.</p></details>
   <details class="tip" data-level="daily" id="t-model"><summary>Match the model to the job, before you start.</summary>
@@ -188,6 +215,7 @@ disable-model-invocation: true
 
 <section class="topic" id="cache">
   <h2>Cache</h2>
+  <p class="what">Why some messages cost much more than others.</p>
   <details class="tip" data-level="daily" id="t-cache"><summary>The cache works by itself. Your job is not to break it.</summary>
     <p>It matches from the start of the session. If something changes near the start, everything after it costs the full price once. Then it is cached again.</p>
     <table><tr><th>Loses the cache</th><th>Keeps the cache</th></tr>
@@ -207,6 +235,7 @@ disable-model-invocation: true
 
 <section class="topic" id="compact">
   <h2>Compact, clear and rewind</h2>
+  <p class="what">What to do when a session gets long.</p>
   <details class="tip" data-level="start" id="t-three"><summary>Same task: /compact. New task: /clear. Wrong path: /rewind.</summary>
     <ul><li><code>/compact</code> replaces the chat with a summary. You keep the thread.</li><li><code>/clear</code> starts empty. It costs nothing.</li><li><code>/rewind</code> goes back to an earlier message, and can restore the files too. It does not undo changes made by shell commands, so commit often.</li></ul></details>
   <details class="tip" data-level="daily" id="t-focus"><summary>Tell /compact what to keep.</summary>
@@ -220,6 +249,7 @@ disable-model-invocation: true
 
 <section class="topic" id="plans">
   <h2>Plans and subagents</h2>
+  <p class="what">How to do big jobs in small, safe steps.</p>
   <details class="tip" data-level="start" id="t-plan"><summary>For a big change, ask for a plan first.</summary>
     <p>In plan mode, Claude explores and proposes. It does not edit your code until you agree. A wrong plan is cheap to fix, and wrong code is not.</p>
     <pre>/plan Add offline support to the app</pre></details>
@@ -249,6 +279,7 @@ Find what you are asked for. Return file paths with one line for each. Do not pa
 
 <section class="topic" id="checkups">
   <h2>Checkups</h2>
+  <p class="what">Four commands that show what goes on and what to improve.</p>
   <details class="tip" data-level="daily" id="t-usage"><summary>/usage shows where your tokens go.</summary>
     <p>On a paid plan it splits your usage by skill, subagent, plugin and MCP server. It also suggests changes. Start here when you reach your limits too soon.</p></details>
   <details class="tip" data-level="daily" id="t-context"><summary>/context shows what fills the session now.</summary>
@@ -264,6 +295,7 @@ Find what you are asked for. Return file paths with one line for each. Do not pa
 
 <section class="topic" id="proof">
   <h2>Proof and safety</h2>
+  <p class="what">How to know that the work is right, and keep your data safe.</p>
   <details class="tip" data-level="start" id="t-check"><summary>Give Claude a check it can run.</summary>
     <p>A test, a build or a screenshot. Then Claude can find and fix its own mistakes. Without one, you are the test.</p>
     <pre>Run the auth tests after the change. Continue until they pass.</pre></details>
@@ -286,6 +318,7 @@ Find what you are asked for. Return file paths with one line for each. Do not pa
 
 <section class="topic" id="commands">
   <h2>Commands on one page</h2>
+  <p class="what">Type these in the message box.</p>
   <div class="keep scroll"><table>
     <tr><th>Type</th><th>To</th></tr>
     <tr><td><code>/clear</code></td><td>Start a new task with an empty session</td></tr>

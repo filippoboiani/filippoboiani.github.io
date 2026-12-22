@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelect
 /* Cache simulator. Sizes are in thousands of tokens. `hot` means: not cached, so full price next time. */
 const fresh = () => ({ sys: { n: 4, hot: true }, proj: { n: 2, hot: true }, old: 0, oldHot: true, add: 0 });
 let s = fresh();
-const k = (n) => `${Math.round(n * 10) / 10}k`;
+const k = (n) => (n ? `${Math.round(n * 10) / 10}k` : "0");
 const chat = () => s.old + s.add;
 const split = () => {
   const full = (s.sys.hot ? s.sys.n : 0) + (s.proj.hot ? s.proj.n : 0) + (s.oldHot ? s.old : 0) + s.add;
@@ -30,7 +30,7 @@ const act = {
     return `The chat went from ${k(was)} to 2k. To write the summary, Claude read ${k(c.full)} at full price and ${k(c.cached)} from the cache. ${c.cached ? "" : "After a break, that is expensive."}`;
   },
   clear() { s.old = s.add = 0; s.proj.hot = true; return "The chat is empty, and it cost nothing. Your rules load again with the next message."; },
-  reset() { s = fresh(); return "A new session. Nothing is cached yet, so the first message pays for everything."; },
+  reset() { s = fresh(); return "This is a new session. Nothing is cached yet, so the first message pays for everything. Click “Send a message” to see the blocks turn green."; },
 };
 function draw() {
   const parts = [["Claude's setup", s.sys.n, s.sys.hot], ["Your rules", s.proj.n, s.proj.hot], ["Chat so far", s.old, s.oldHot], ["New", s.add, true]].filter((p) => p[1]);
@@ -40,9 +40,10 @@ function draw() {
     d.className = hot ? "hot" : ""; d.style.flexBasis = `${(n / room) * 100}%`; b.textContent = k(n); d.append(b, name); d.title = `${name}: ${k(n)}`;
     return d;
   }));
+  const next = split(); $("#n-full").textContent = `${k(next.full)} tokens`; $("#n-ok").textContent = `${k(next.cached)} tokens`;
   $("#bar").setAttribute("aria-label", parts.map(([name, n, hot]) => `${name}: ${k(n)} tokens, ${hot ? "full price" : "cached"}`).join(". "));
 }
-$("#acts").addEventListener("click", (e) => { const a = e.target.dataset.a; if (a) { $("#say").textContent = act[a](); draw(); } });
+$("#simulator").addEventListener("click", (e) => { const a = e.target.dataset.a; if (a) { $("#say").textContent = act[a](); draw(); } });
 $("#say").textContent = act.reset(); draw();
 
 /* CLAUDE.md builder */
@@ -105,14 +106,17 @@ $$("main pre").forEach((pre) => {
 /* Search, level filter, open all */
 const tips = $$(".tip"), text = new Map(tips.map((t) => [t, (t.textContent + " " + t.closest(".topic").querySelector("h2").textContent).toLowerCase()]));
 let level = "all";
+const LEVELS = { start: "Day one", daily: "Every day", power: "Advanced" };
+tips.forEach((t) => { const tag = document.createElement("span"); tag.className = `tag ${t.dataset.level}`; tag.textContent = LEVELS[t.dataset.level]; t.querySelector("summary").append(tag); });
+
 const shown = () => tips.filter((t) => !t.hidden);
 const label = () => { $("#expand").textContent = shown().length && shown().every((t) => t.open) ? "Close all" : "Open all"; };
 function filter() {
   const words = $("#q").value.toLowerCase().split(/\s+/).filter(Boolean), all = !words.length && level === "all";
   tips.forEach((t) => { t.hidden = !((level === "all" || t.dataset.level === level) && words.every((w) => text.get(t).includes(w))); });
-  $$(".topic .lab, .topic .keep, .topic > p").forEach((x) => { x.hidden = !all; });
+  $$(".topic .lab, .topic .keep").forEach((x) => { x.hidden = !(all || (level === "start" && !words.length && x.closest("#first-day"))); });
   $$(".topic").forEach((s) => { s.hidden = !all && !s.querySelector(".tip:not([hidden])"); $(`nav a[href="#${s.id}"]`).hidden = s.hidden; });
-  $("#count").textContent = `${shown().length} tips`; $("#none").hidden = shown().length > 0; label();
+  $("#count").textContent = `${shown().length} ${shown().length === 1 ? "tip" : "tips"}`; $("#none").hidden = shown().length > 0; label();
 }
 $("#q").addEventListener("input", filter);
 $(".levels").addEventListener("click", (e) => {
@@ -127,6 +131,16 @@ addEventListener("keydown", (e) => {
 });
 const openHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.matches(".tip")) { t.open = true; t.scrollIntoView(); } };
 addEventListener("hashchange", openHash); filter(); openHash();
+
+/* Mark the topic on screen in the menu. On a phone the menu scrolls sideways, so keep the mark in view. */
+const nav = $("nav"), spy = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  nav.querySelectorAll("a").forEach((a) => {
+    const on = a.hash === `#${e.target.id}`; on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    if (on) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 20 });
+  });
+}), { rootMargin: "-22% 0px -72%" });
+$$(".topic").forEach((s) => spy.observe(s));
 
 /* First-day ticks */
 const boxes = $$("#first input");
