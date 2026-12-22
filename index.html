@@ -5,80 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filippo's apps</title>
 <meta name="description" content="Apps and games by Filippo Boiani.">
-<style>
-  :root { color-scheme: light dark; --bg: #f1f4f8; --ink: #17203d; --soft: #505a78; --line: #c9d1df; --accent: #3346c4; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #11162a; --ink: #edf0f8; --soft: #a5aeca; --line: #333c5c; --accent: #aab6ff; } }
-  * { box-sizing: border-box; }
-  body { margin: 0 auto; padding: 56px 20px 40px; max-width: 1040px; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
-  h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; }
-  h2 { margin: 56px 0 18px; font-size: 1.35rem; letter-spacing: -0.015em; }
-  h3 { margin: 14px 0 2px; font-size: 1.2rem; }
-  p { margin: 0; }
-  header p { margin-top: 10px; font-size: 1.15rem; color: var(--soft); }
-  a { color: inherit; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
-  article { position: relative; }
-  article a { text-decoration: none; }
-  article a::after { content: ""; position: absolute; inset: 0; }
-  article:hover a { color: var(--accent); text-decoration: underline; }
-  article a:focus-visible { outline: none; }
-  article:focus-within { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 12px; }
-  article:first-child { grid-column: 1 / -1; }
-  small { font-size: 0.9rem; color: var(--soft); }
-  ul { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  li { display: grid; grid-template-columns: 220px 1fr; gap: 2px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-  footer { margin-top: 56px; }
-  @media (max-width: 640px) { .cards, li { grid-template-columns: minmax(0, 1fr); } }
-</style>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="claude/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Filippo Boiani</h1>
-  <p>Apps and games I build.</p>
+<a class="skip" href="#apps">Skip to the apps</a>
+<div class="menu">
+  <nav class="wrap" aria-label="Main">
+    <a class="home" href="#top"><img src="icon.svg" width="32" height="32" alt=""><span>Filippo Boiani</span></a>
+    <a href="#apps">Apps</a>
+    <a href="#guides">Guides</a>
+    <a href="#games">Games</a>
+    <a class="gh" href="https://github.com/filippoboiani" aria-label="GitHub"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg></a>
+  </nav>
+</div>
+<header id="top">
+  <div class="wrap">
+    <h1>Apps and games I build</h1>
+    <ul class="shelf">
+      <li><a href="#pannolato"><img src="icons/pannolato.png" width="64" height="64" alt=""><span>Pannolato</span></a></li>
+      <li><a href="#claudio-plants"><img src="icons/claudio-plants.svg" width="64" height="64" alt=""><span>Claudio Plants</span></a></li>
+      <li><a href="#santa-village"><img src="icons/santa-village.svg" width="64" height="64" alt=""><span>Santa's Village</span></a></li>
+      <li><a href="#guides"><img src="icons/claude-cheatsheet.svg" width="64" height="64" alt=""><span>Claude cheatsheet</span></a></li>
+      <li><a href="#house-quiz-night"><img src="icons/house-quiz-night.svg" width="64" height="64" alt=""><span>House Quiz Night</span></a></li>
+      <li><a href="#sovietopoly"><img src="icons/sovietopoly.svg" width="64" height="64" alt=""><span>Sovietopoly</span></a></li>
+      <li><a href="#cooking-chaos"><img src="icons/cooking-chaos.svg" width="64" height="64" alt=""><span>Cooking Chaos</span></a></li>
+      <li><a href="#bowling"><img src="icons/bowling.svg" width="64" height="64" alt=""><span>Bowling</span></a></li>
+      <li><a href="#shooting-gallery"><img src="icons/shooting-gallery.svg" width="64" height="64" alt=""><span>Shooting Gallery</span></a></li>
+      <li><a href="#perilous-path"><img src="icons/perilous-path.svg" width="64" height="64" alt=""><span>Perilous Path</span></a></li>
+    </ul>
+  </div>
 </header>
-<main>
-  <h2>Open now</h2>
+<main class="wrap">
+  <section id="apps">
+  <h2>Apps</h2>
   <div class="cards">
-    <article>
-      <img src="img/pannolato.jpg" width="1280" height="800" alt="">
-      <h3><a href="https://filippoboiani.github.io/pannolato-releases/">Pannolato</a></h3>
-      <p>Indoor cycling with a 3D ride through Emilia-Romagna.</p>
-      <small>macOS and Windows, needs an access code</small>
+    <article id="pannolato">
+      <img class="shot" src="img/pannolato.jpg" width="1280" height="800" alt="">
+      <div class="about">
+        <img class="icon" src="icons/pannolato.png" width="60" height="60" alt="">
+        <div>
+          <h3><a href="https://filippoboiani.github.io/pannolato-releases/">Pannolato</a></h3>
+          <p>Indoor cycling with a 3D ride through Emilia-Romagna.</p>
+          <small>macOS and Windows, needs an access code</small>
+        </div>
+        <span class="go" aria-hidden="true">See Pannolato</span>
+      </div>
     </article>
-    <article>
-      <img src="img/claudio-plants.jpg" width="1280" height="800" alt="">
-      <h3><a href="https://claudioplants.web.app">Claudio Plants</a></h3>
-      <p>Plant care for gardens you share with family and friends.</p>
-      <small>Web, with a demo you can try</small>
+    <article id="claudio-plants">
+      <img class="shot" src="img/claudio-plants.jpg" width="1280" height="800" alt="" loading="lazy">
+      <div class="about">
+        <img class="icon" src="icons/claudio-plants.svg" width="60" height="60" alt="">
+        <div>
+          <h3><a href="https://claudioplants.web.app">Claudio Plants</a></h3>
+          <p>Plant care for gardens you share with family and friends.</p>
+          <small>Web, with a demo you can try</small>
+        </div>
+        <span class="go" aria-hidden="true">Open</span>
+      </div>
     </article>
-    <article>
-      <img src="img/santa-village.jpg" width="1280" height="800" alt="">
-      <h3><a href="santa-village/">Santa's Living Village</a></h3>
-      <p>An animated 3D Christmas village for the living room TV.</p>
-      <small>Web, best on a desktop browser</small>
+    <article id="santa-village">
+      <img class="shot" src="img/santa-village.jpg" width="1280" height="800" alt="" loading="lazy">
+      <div class="about">
+        <img class="icon" src="icons/santa-village.svg" width="60" height="60" alt="">
+        <div>
+          <h3><a href="santa-village/">Santa's Living Village</a></h3>
+          <p>An animated 3D Christmas village for the living room TV.</p>
+          <small>Web, best on a desktop browser</small>
+        </div>
+        <span class="go" aria-hidden="true">Open</span>
+      </div>
     </article>
   </div>
+  </section>
+  <section id="guides">
   <h2>Guides</h2>
-  <ul>
-    <li><a href="claude/"><strong>Claude Code cheatsheet</strong></a> <span>Tips to start with Claude Code and spend fewer tokens.</span></li>
+  <a class="guide" href="claude/">
+    <img class="icon" src="icons/claude-cheatsheet.svg" width="60" height="60" alt="">
+    <span><strong>Claude Code cheatsheet</strong> Tips to start with Claude Code and spend fewer tokens.</span>
+    <span class="go" aria-hidden="true">Read</span>
+  </a>
+  </section>
+  <section id="games">
+  <h2>Games</h2>
+  <p>The party games run on a laptop at home, and phones join over Wi-Fi. They are not online.</p>
+  <ul class="games">
+    <li id="house-quiz-night"><img class="icon" src="icons/house-quiz-night.svg" width="60" height="60" alt="" loading="lazy"><div><h3>House Quiz Night</h3><p>Trivia with a TV, a host console and team phones.</p></div></li>
+    <li id="sovietopoly"><img class="icon" src="icons/sovietopoly.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Sovietopoly</h3><p>Survive Russian history, from the Tsar to Putin.</p></div></li>
+    <li id="cooking-chaos"><img class="icon" src="icons/cooking-chaos.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Cooking Chaos</h3><p>One shared kitchen. Each phone controls a chef.</p></div></li>
+    <li id="bowling"><img class="icon" src="icons/bowling.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Bowling</h3><p>Swipe the phone to throw the ball.</p></div></li>
+    <li id="shooting-gallery"><img class="icon" src="icons/shooting-gallery.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Shooting Gallery</h3><p>Tilt the phone to aim, tap to fire.</p></div></li>
+    <li id="perilous-path"><img class="icon" src="icons/perilous-path.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Perilous Path</h3><p>Remember where the bombs are, then draw a safe path. In progress, for one player.</p></div></li>
   </ul>
-  <h2>Party games</h2>
-  <p>These run on a laptop at home, and phones join over Wi-Fi. They are not online.</p>
-  <ul>
-    <li><strong>House Quiz Night</strong> <span>Trivia with a TV, a host console and team phones.</span></li>
-    <li><strong>Sovietopoly</strong> <span>Survive Russian history, from the Tsar to Putin.</span></li>
-    <li><strong>Cooking Chaos</strong> <span>One shared kitchen. Each phone controls a chef.</span></li>
-    <li><strong>Bowling</strong> <span>Swipe the phone to throw the ball.</span></li>
-    <li><strong>Shooting Gallery</strong> <span>Tilt the phone to aim, tap to fire.</span></li>
-  </ul>
-  <h2>In progress</h2>
-  <ul>
-    <li><strong>Perilous Path</strong> <span>Remember where the bombs are, then draw a safe path.</span></li>
-  </ul>
+  </section>
 </main>
-<footer><a href="https://github.com/filippoboiani">GitHub</a></footer>
 </body>
 </html>
