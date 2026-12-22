@@ -47,8 +47,11 @@ article:hover h3, .guide:hover strong { color: var(--accent); }
 .guide strong { display: block; font-size: 1.25rem; line-height: 1.2; }
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 30px 28px; margin: 28px 0 80px; padding: 0; list-style: none; }
 .games li, article, .guide { scroll-margin-top: 24px; }
-.games li { display: grid; grid-template-columns: 60px 1fr; gap: 16px; border-radius: 12px; }
+.games li { position: relative; display: grid; grid-template-columns: 60px 1fr; gap: 16px; border-radius: 12px; }
 .games p { margin-top: 3px; color: var(--soft); }
+.games h3 a { text-decoration: none; } .games h3 a::after { content: ""; position: absolute; inset: -8px; border-radius: 14px; }
+.games h3 a:focus-visible { outline: none; } .games h3 a:focus-visible::after { outline: 3px solid var(--accent); }
+.games li:hover h3 a { color: var(--accent); } .games .go { display: inline-block; margin-top: 10px; }
 .games li:target { outline: 3px solid var(--accent); outline-offset: 10px; }
 
 @media (max-width: 900px) { .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); } .cards { grid-template-columns: minmax(0, 1fr); } .wide { grid-template-columns: minmax(0, 1fr); } .wide .about { padding: 22px 20px; } }
