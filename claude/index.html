@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code cheatsheet</title>
+<meta name="description" content="Short tips for working with Claude Code: prompts, rules, skills, tokens, cache, compacting, plans and subagents. Open any tip for the details.">
+<link rel="preload" href="bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="../">Filippo's apps</a>
+  <h1>Claude Code cheatsheet</h1>
+  <p>Read the bold lines first. Open a tip when you want the details.</p>
+</header>
+
+<main>
+<section class="lab" id="simulator" aria-labelledby="sim-h">
+  <h2 id="sim-h">What Claude reads each time you press Enter</h2>
+  <p>Claude has no memory between messages. Each one sends the whole session again. Text that did not change comes from the <b>cache</b> at a low price. The rest costs the full price. Try it.</p>
+  <div class="bar" id="bar" role="img"></div>
+  <ul class="key"><li class="k-hot">Full price on the next message</li><li class="k-ok">From the cache</li></ul>
+  <div class="acts" id="acts">
+    <button data-a="send" class="main">Send a message</button>
+    <button data-a="log">Read a huge log</button>
+    <button data-a="agent">Let a subagent read it</button>
+    <button data-a="model">Switch model</button>
+    <button data-a="wait">Take a 2-hour break</button>
+    <button data-a="rewind">/rewind</button>
+    <button data-a="compact">/compact</button>
+    <button data-a="clear">/clear</button>
+    <button data-a="reset" class="quiet">Start over</button>
+  </div>
+  <p id="say" aria-live="polite"></p>
+  <p class="note">The token numbers are examples. Your real ones are in <code>/context</code> and <code>/usage</code>.</p>
+</section>
+
+<div class="tools">
+  <label for="q">Search tips</label>
+  <input id="q" type="search" placeholder="cache, skill, plan" autocomplete="off">
+  <div class="levels" role="group" aria-label="Show tips for">
+    <button data-level="all" aria-pressed="true">All</button>
+    <button data-level="start" aria-pressed="false">Day one</button>
+    <button data-level="daily" aria-pressed="false">Every day</button>
+    <button data-level="power" aria-pressed="false">Advanced</button>
+  </div>
+  <button id="expand">Open all</button>
+  <span id="count" aria-live="polite"></span>
+</div>
+
+<div class="cols">
+<nav aria-label="Topics">
+  <a href="#first-day">First day</a><a href="#prompts">Prompts</a><a href="#rules">Rules: CLAUDE.md</a><a href="#skills">Skills and plugins</a><a href="#tokens">Tokens and cost</a><a href="#cache">Cache</a><a href="#compact">Compact and clear</a><a href="#plans">Plans and subagents</a><a href="#checkups">Checkups</a><a href="#proof">Proof and safety</a><a href="#commands">Commands</a>
+</nav>
+<div class="topics">
+
+<section class="topic" id="first-day">
+  <h2>First day</h2>
+  <p>Do these in order. The page remembers your ticks in this browser.</p>
+  <ol id="first" class="keep">
+    <li><label><input type="checkbox"> <span>Install it. Use the <a href="https://claude.com/download">desktop app</a>, or run this in a terminal on macOS or Linux:</span></label><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></li>
+    <li><label><input type="checkbox"> <span>Open a project folder and start <code>claude</code>. Ask: “What does this project do?”</span></label></li>
+    <li><label><input type="checkbox"> <span>Run <code>/init</code>. It writes a first CLAUDE.md. Delete the lines that Claude can see in the code.</span></label></li>
+    <li><label><input type="checkbox"> <span>Ask for one small change, and tell Claude how to check it.</span></label></li>
+    <li><label><input type="checkbox"> <span>Look at the result with <code>/diff</code>. Then commit, so you can always go back.</span></label></li>
+    <li><label><input type="checkbox"> <span>Run <code>/powerup</code> in the terminal for short lessons with demos.</span></label></li>
+  </ol>
+  <details class="tip" data-level="start" id="t-keys"><summary>Learn three keys: Esc, Esc Esc and Shift+Tab.</summary>
+    <ul><li><kbd>Esc</kbd> stops Claude. Use it as soon as the work goes the wrong way.</li><li><kbd>Esc</kbd> <kbd>Esc</kbd> on an empty prompt opens the rewind menu.</li><li><kbd>Shift</kbd>+<kbd>Tab</kbd> changes the permission mode, plan mode included.</li></ul>
+    <p>In the desktop app, use the mode selector next to the message box. Type <code>/</code> to see which commands your version has.</p></details>
+</section>
+
+<section class="topic" id="prompts">
+  <h2>Prompts</h2>
+  <details class="tip" data-level="start" id="t-specific"><summary>Name the place, the symptom and what “fixed” looks like.</summary>
+    <p>Claude reads your code well. It cannot read your mind. A specific prompt also reads fewer files, so it costs less.</p>
+    <p>Instead of “fix the login bug”:</p>
+    <pre>Login fails after the session times out. Look at the token refresh in src/auth/. Write a failing test that reproduces it, then fix it.</pre></details>
+  <details class="tip" data-level="start" id="t-show"><summary>Show it. Do not describe it.</summary>
+    <ul><li>Type <code>@</code> and a path to attach a file.</li><li>Paste a screenshot of the error or the design.</li><li>For visual work, give the exact colours and a reference picture first. This saved us the most rounds.</li></ul></details>
+  <details class="tip" data-level="daily" id="t-interview"><summary>If the idea is vague, ask Claude to interview you.</summary>
+    <pre>I want to add rate limiting but I have not thought it through. Interview me until you can write the spec. Then write it to SPEC.md.</pre>
+    <p>Then start a new session and build from SPEC.md. The new session is small and has a clear goal.</p></details>
+  <details class="tip" data-level="daily" id="t-restate"><summary>For a short request, ask for the goal back in one line.</summary>
+    <p>Short prompts can mean two things. “Why don't I see the car?” can be a question or a request for a fix.</p>
+    <pre>Before you start, restate the goal in one line.</pre></details>
+  <details class="tip" data-level="daily" id="t-cause"><summary>For a bug, ask for the cause before the fix.</summary>
+    <p>A guessed cause costs several rounds. We learned this more than once.</p>
+    <pre>List the likely causes. Check each one against what I reported. Fix only the cause that you confirmed.</pre></details>
+</section>
+
+<section class="topic" id="rules">
+  <h2>Rules: CLAUDE.md and AGENTS.md</h2>
+  <details class="tip" data-level="start" id="t-claudemd"><summary>CLAUDE.md is the note that Claude reads at the start of every session.</summary>
+    <table><tr><th>File</th><th>Applies to</th></tr>
+    <tr><td><code>~/.claude/CLAUDE.md</code></td><td>You, in all projects</td></tr>
+    <tr><td><code>./CLAUDE.md</code></td><td>Everyone who works in this project</td></tr>
+    <tr><td><code>./CLAUDE.local.md</code></td><td>You, in this project. Add it to .gitignore.</td></tr></table>
+    <p>Write what Claude cannot find in the code: test commands, traps, team decisions, and anything you corrected twice.</p></details>
+  <details class="tip" data-level="daily" id="t-short"><summary>Keep it under 200 lines.</summary>
+    <p>Every line is in every session, useful or not. In a long file, Claude misses lines. If you would not miss a line, delete it.</p>
+    <p>For rules about one folder, make a file in <code>.claude/rules/</code>. It loads only when Claude works on matching files:</p>
+<pre>---
+paths:
+  - "src/api/**/*.ts"
+---
+- Every new endpoint needs an entry in openapi.yaml.</pre></details>
+  <details class="tip" data-level="daily" id="t-agentsmd"><summary>AGENTS.md also works, but a project CLAUDE.md wins.</summary>
+    <p>AGENTS.md is the same idea for many AI tools. Recent versions of Claude Code read it when the project has no CLAUDE.md or CLAUDE.local.md. To use both, put this line in CLAUDE.md:</p>
+    <pre>@AGENTS.md</pre></details>
+  <details class="tip" data-level="daily" id="t-learn"><summary>When Claude repeats a mistake, make it a rule.</summary>
+    <p>Write what to do, and why. These rules came from our own mistakes:</p>
+    <ul><li>A visual change is not done until a screenshot shows it.</li><li>When you change a shared function, find its callers and run their tests too.</li><li>Before you connect a service, check that its keys exist.</li><li>If an effect is subtle, show a strong version first. Then tune it down.</li></ul></details>
+
+  <div class="lab" id="builder">
+    <h3>Build your own CLAUDE.md</h3>
+    <p>Pick the rules you like. Copy the result to <code>~/.claude/CLAUDE.md</code>.</p>
+    <div class="build"><div id="picks"></div><pre id="out" aria-label="Your CLAUDE.md"></pre></div>
+  </div>
+</section>
+
+<section class="topic" id="skills">
+  <h2>Skills and plugins</h2>
+  <details class="tip" data-level="start" id="t-skill"><summary>A skill is a recipe that Claude opens only when it needs it.</summary>
+    <p>Claude always sees the name and description. It reads the full text only for a matching task. So a long recipe belongs in a skill, not in CLAUDE.md.</p>
+    <p>Run a skill yourself with <code>/name</code>. See the list with <code>/skills</code>.</p></details>
+  <details class="tip" data-level="daily" id="t-write-skill"><summary>If you explain a job twice, make it a skill.</summary>
+    <p>Ask Claude to write it after you did the job together once. Or save this as <code>.claude/skills/release/SKILL.md</code>:</p>
+<pre>---
+name: release
+description: Cut a new release. Bumps the version, updates the changelog and pushes the tag.
+disable-model-invocation: true
+---
+1. Check that main is clean. If not, stop and ask.
+2. Run the full test suite.
+3. Bump the version and update CHANGELOG.md.
+4. Tag the commit and push the tag.</pre>
+    <p><code>disable-model-invocation: true</code> means only you can start it. Use it for jobs that publish, send or delete.</p></details>
+  <details class="tip" data-level="daily" id="t-plugins"><summary>Plugins install ready-made skills. Take only what you use.</summary>
+    <p>Each skill adds its description to every session. <code>/skill-doctor</code> shows what each one costs and how often you use it. These are the ones we use:</p>
+    <ul>
+      <li><a href="https://github.com/mattpocock/skills">mattpocock-skills</a>: debugging, tests first, and hard questions about your plan.</li>
+      <li><a href="https://github.com/DietrichGebert/ponytail">ponytail</a>: makes Claude write less code.</li>
+      <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a>: interface design.</li>
+      <li><a href="https://github.com/typeWolffo/polystory">polystory</a>: 3D game models as code.</li>
+    </ul>
+    <p>A plugin can run code on your computer. Read its page before you install it.</p>
+    <pre>/plugin install mattpocock-skills@claude-plugins-official</pre></details>
+
+  <div class="lab" id="where">
+    <h3>Where should this go?</h3>
+    <p>Pick what you have.</p>
+    <div class="acts" id="cases"></div>
+    <p id="answer" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="topic" id="tokens">
+  <h2>Tokens and cost</h2>
+  <details class="tip" data-level="start" id="t-clear"><summary>New task? Type /clear.</summary>
+    <p>This is the best habit of all. Without it, every message about task four also pays for tasks one, two and three. Use <code>/resume</code> to go back to an old session.</p></details>
+  <details class="tip" data-level="daily" id="t-model"><summary>Match the model to the job, before you start.</summary>
+    <table><tr><th>Model</th><th>Good for</th></tr>
+    <tr><td>Opus</td><td>Most coding, and work with many steps</td></tr>
+    <tr><td>Sonnet</td><td>Smaller jobs with a clear scope. It costs less.</td></tr>
+    <tr><td>Haiku</td><td>Simple jobs, such as a subagent that collects files</td></tr>
+    <tr><td>Fable</td><td>Your hardest and longest jobs</td></tr></table>
+    <p>Change it with <code>/model</code>. Do it at the start, because a switch in the middle loses the cache.</p></details>
+  <details class="tip" data-level="daily" id="t-effort"><summary>Use /effort to choose how long Claude thinks.</summary>
+    <ul><li><code>low</code>: sketches, renames, fast back and forth.</li><li><code>medium</code>: normal features with a clear scope.</li><li><code>high</code>: bugs in code you do not know, and edge cases.</li><li><code>max</code>: rare, hard problems. It can overthink simple ones.</li></ul>
+    <p>For one hard question, write <code>ultrathink</code> in that prompt instead.</p></details>
+  <details class="tip" data-level="daily" id="t-output"><summary>Keep long output out of the session.</summary>
+    <p>A log that Claude reads once stays in the session, and every later message carries it. Put these rules in your CLAUDE.md:</p>
+<pre>- Limit command output: `head -n 50`, `tail -n 30`, `git diff --stat`.
+- Run tests quiet and stop at the first failure. Show failures only.
+- Read only the lines you need from a large file.
+- Do not read a file again when its content is in context.</pre></details>
+  <details class="tip" data-level="power" id="t-tools"><summary>Prefer command-line tools to MCP servers, and turn off what you do not use.</summary>
+    <p>MCP servers connect Claude to other apps. Each one adds names and instructions to the session. A tool such as <code>gh</code> for GitHub adds nothing. Check <code>/mcp</code> and disable the rest.</p></details>
+  <details class="tip" data-level="power" id="t-lsp"><summary>In a typed language, install code intelligence.</summary>
+    <p>Claude then jumps to a definition and does not have to read many files to find it. You also need the language server on your computer.</p>
+    <pre>/plugin install typescript-lsp@claude-plugins-official</pre></details>
+  <details class="tip" data-level="power" id="t-local"><summary>Give simple drafts to a model on your own computer.</summary>
+    <p>We connect <a href="https://ollama.com">Ollama</a> through MCP. A local model drafts boilerplate and summaries, and Claude reviews them. You need a strong computer, and the drafts need a real check: the one for this page had several bugs.</p></details>
+</section>
+
+<section class="topic" id="cache">
+  <h2>Cache</h2>
+  <details class="tip" data-level="daily" id="t-cache"><summary>The cache works by itself. Your job is not to break it.</summary>
+    <p>It matches from the start of the session. If something changes near the start, everything after it costs the full price once. Then it is cached again.</p>
+    <table><tr><th>Loses the cache</th><th>Keeps the cache</th></tr>
+    <tr><td>Switch model</td><td>Edit files in your project</td></tr>
+    <tr><td>Turn fast mode on or off</td><td>Use a skill or a command</td></tr>
+    <tr><td>Change effort, on older models</td><td>Change permission or plan mode</td></tr>
+    <tr><td>Compact (the chat part)</td><td>Rewind</td></tr>
+    <tr><td>A break that is too long</td><td>Start a subagent</td></tr></table></details>
+  <details class="tip" data-level="daily" id="t-ttl"><summary>The cache lasts about 1 hour on a subscription, and 5 minutes on an API key.</summary>
+    <p>Every message restarts the clock. After a long break, the first message pays for the full session again. So before lunch, finish the task and use <code>/clear</code>, or use <code>/compact</code> while the cache is still warm.</p>
+    <p>Usage credits and subagents also get 5 minutes by default.</p></details>
+  <details class="tip" data-level="power" id="t-claudemd-cache"><summary>An edit to CLAUDE.md waits for the next /clear or /compact.</summary>
+    <p>The edit does not break the cache, but the current session still uses the old text. If you need the new rule now, say it in the chat too.</p></details>
+  <details class="tip" data-level="power" id="t-hit"><summary>Check your cache in /usage.</summary>
+    <p>In the terminal, look for the line “Prompt cache (main)”. It shows the share of tokens from the cache, the misses, and often the likely cause of the last miss.</p></details>
+</section>
+
+<section class="topic" id="compact">
+  <h2>Compact, clear and rewind</h2>
+  <details class="tip" data-level="start" id="t-three"><summary>Same task: /compact. New task: /clear. Wrong path: /rewind.</summary>
+    <ul><li><code>/compact</code> replaces the chat with a summary. You keep the thread.</li><li><code>/clear</code> starts empty. It costs nothing.</li><li><code>/rewind</code> goes back to an earlier message, and can restore the files too. It does not undo changes made by shell commands, so commit often.</li></ul></details>
+  <details class="tip" data-level="daily" id="t-focus"><summary>Tell /compact what to keep.</summary>
+    <pre>/compact Keep the API changes, the open bugs and the test commands.</pre>
+    <p>For the same focus every time, add a “Compact instructions” section to the project CLAUDE.md.</p></details>
+  <details class="tip" data-level="daily" id="t-when"><summary>Compact at a natural break, not in the middle of a step.</summary>
+    <p>Claude compacts by itself when the session gets full, and that can happen at a bad moment. Our habit is to do it at about 60% in <code>/context</code>, right after a step is finished and committed.</p></details>
+  <details class="tip" data-level="power" id="t-survive"><summary>Files survive a compact. Details in the chat may not.</summary>
+    <p>The project CLAUDE.md, memory and the plan load again from disk. The chat becomes a summary. Write important decisions in a file such as PLAN.md. Then you can also start a new session at any time.</p></details>
+</section>
+
+<section class="topic" id="plans">
+  <h2>Plans and subagents</h2>
+  <details class="tip" data-level="start" id="t-plan"><summary>For a big change, ask for a plan first.</summary>
+    <p>In plan mode, Claude explores and proposes. It does not edit your code until you agree. A wrong plan is cheap to fix, and wrong code is not.</p>
+    <pre>/plan Add offline support to the app</pre></details>
+  <details class="tip" data-level="daily" id="t-planfile"><summary>Save the plan as a file with phases and checkboxes.</summary>
+    <p>This is how we build everything large. Each session reads the file, does one phase, ticks it and commits.</p>
+<pre>Write the plan to PLAN.md. Split it into phases that each fit in one session. For each phase give the goal, the files, and a check that proves it is done. Use checkboxes.</pre>
+    <p>Then, in a new session for each phase:</p>
+    <pre>Read PLAN.md. Do the first unchecked phase. Run its check, tick the box and commit.</pre></details>
+  <details class="tip" data-level="daily" id="t-subagent"><summary>A subagent does noisy work elsewhere and brings back a summary.</summary>
+    <p>It has its own context. Use it for wide searches, long logs, and a review by fresh eyes. It uses its own tokens, so do not use it for a small job.</p>
+    <pre>Use a subagent to find every place that reads the user's settings. Return only the file names and one line for each.</pre></details>
+  <details class="tip" data-level="power" id="t-parallel"><summary>Run independent parts of a plan at the same time.</summary>
+    <ol><li>Mark the phases that do not need each other and do not touch the same files.</li><li>Give each one to a subagent in its own worktree. A worktree is a separate copy of the project.</li><li>Check each result before you merge it.</li></ol>
+<pre>Read PLAN.md. Find the phases that can run in parallel and touch different files. Give each one to a subagent in its own worktree. Each must run its check and report the result. Show me a summary before you merge anything.</pre></details>
+  <details class="tip" data-level="power" id="t-gate"><summary>Check the work of subagents yourself before you merge.</summary>
+    <p>“Done” is a report, not proof. Unchecked visual work was our most common problem. Ask for the test output or a screenshot from each one.</p></details>
+  <details class="tip" data-level="power" id="t-agentfile"><summary>Make a cheap, read-only helper.</summary>
+    <p>Save this as <code>.claude/agents/finder.md</code>. It cannot edit files, and it runs on Haiku.</p>
+<pre>---
+name: finder
+description: Finds files and usages in the codebase. Use for wide searches.
+tools: Read, Grep, Glob
+model: haiku
+---
+Find what you are asked for. Return file paths with one line for each. Do not paste code.</pre></details>
+</section>
+
+<section class="topic" id="checkups">
+  <h2>Checkups</h2>
+  <details class="tip" data-level="daily" id="t-usage"><summary>/usage shows where your tokens go.</summary>
+    <p>On a paid plan it splits your usage by skill, subagent, plugin and MCP server. It also suggests changes. Start here when you reach your limits too soon.</p></details>
+  <details class="tip" data-level="daily" id="t-context"><summary>/context shows what fills the session now.</summary>
+    <p>Run it in a new session to see what you pay before you type a word. <code>/context all</code> also shows whether your CLAUDE.md loaded.</p></details>
+  <details class="tip" data-level="daily" id="t-doctor"><summary>/doctor finds problems in your setup and offers to fix them.</summary>
+    <p>It checks the installation, the settings, your extensions and CLAUDE.md. It asks before it changes anything. This version looks for rules that are old or contradict each other:</p>
+    <pre>/doctor prompt-audit</pre></details>
+  <details class="tip" data-level="daily" id="t-insights"><summary>/insights tells you how you work. Run it once a month.</summary>
+    <p>It reads your recent sessions on this computer and makes a report: what works, what goes wrong, and rules to add to CLAUDE.md. Several tips on this page come from ours.</p>
+    <p>The report is in <code>~/.claude/usage-data/report.html</code>. The analysis itself uses tokens. The report describes your projects, so read it before you share it.</p>
+    <pre>Read ~/.claude/usage-data/report.html. Suggest at most five rules for my CLAUDE.md. Leave out what the code already shows.</pre></details>
+</section>
+
+<section class="topic" id="proof">
+  <h2>Proof and safety</h2>
+  <details class="tip" data-level="start" id="t-check"><summary>Give Claude a check it can run.</summary>
+    <p>A test, a build or a screenshot. Then Claude can find and fix its own mistakes. Without one, you are the test.</p>
+    <pre>Run the auth tests after the change. Continue until they pass.</pre></details>
+  <details class="tip" data-level="start" id="t-secrets"><summary>Keep passwords and keys out of the chat.</summary>
+    <p>Put them in a <code>.env</code> file that git ignores. Then block Claude from reading it, in <code>.claude/settings.json</code>:</p>
+<pre>{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+  }
+}</pre>
+    <p>A script that Claude runs can still open the file. For stronger protection, use <code>/sandbox</code>.</p></details>
+  <details class="tip" data-level="daily" id="t-modes"><summary>Auto mode checks risky actions. It is good, but not perfect.</summary>
+    <p>A second model reviews what Claude does, so you do not approve every step. For a thing that must never happen, use a deny rule or a hook. A sentence in the chat is not a lock.</p></details>
+  <details class="tip" data-level="daily" id="t-review"><summary>Ask for a review before you merge.</summary>
+    <p><code>/code-review</code> looks for bugs. <code>/simplify</code> removes what you do not need. A new session reviews better than the one that wrote the code.</p></details>
+  <details class="tip" data-level="power" id="t-hooks"><summary>A hook runs every time. Claude cannot forget it.</summary>
+    <p>CLAUDE.md is advice. A hook is a command that Claude Code runs itself, for example a formatter after each edit. You can ask Claude to write one:</p>
+    <pre>Write a hook that runs the formatter on each file you edit.</pre></details>
+</section>
+
+<section class="topic" id="commands">
+  <h2>Commands on one page</h2>
+  <div class="keep scroll"><table>
+    <tr><th>Type</th><th>To</th></tr>
+    <tr><td><code>/clear</code></td><td>Start a new task with an empty session</td></tr>
+    <tr><td><code>/compact</code></td><td>Shorten the session and continue</td></tr>
+    <tr><td><code>/rewind</code></td><td>Go back to an earlier point</td></tr>
+    <tr><td><code>/resume</code></td><td>Open an old session</td></tr>
+    <tr><td><code>/btw</code></td><td>Ask a side question that does not stay in the session</td></tr>
+    <tr><td><code>/plan</code></td><td>Get a plan before the work</td></tr>
+    <tr><td><code>/model</code>, <code>/effort</code></td><td>Choose the model, and how long it thinks</td></tr>
+    <tr><td><code>/context</code>, <code>/usage</code></td><td>See what fills the session, and what you spend</td></tr>
+    <tr><td><code>/doctor</code>, <code>/insights</code></td><td>Check your setup, and how you work</td></tr>
+    <tr><td><code>/init</code>, <code>/memory</code></td><td>Create or edit CLAUDE.md</td></tr>
+    <tr><td><code>/skills</code>, <code>/plugin</code>, <code>/mcp</code></td><td>Manage the extras</td></tr>
+    <tr><td><code>/diff</code>, <code>/code-review</code></td><td>See the changes, and look for bugs</td></tr>
+  </table></div>
+</section>
+<p id="none" hidden>No tip matches. Try one shorter word, or choose All.</p>
+</div></div>
+</main>
+<footer>
+  <p>Claude Code changes often. We compared this page with the <a href="https://code.claude.com/docs">official docs</a> on 22 December 2026. The docs on <a href="https://code.claude.com/docs/en/best-practices">best practices</a>, <a href="https://code.claude.com/docs/en/costs">costs</a> and <a href="https://code.claude.com/docs/en/prompt-caching">the cache</a> go deeper.</p>
+  <p>By Filippo Boiani, made with Claude. This is not an official Anthropic page.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
