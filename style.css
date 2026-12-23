@@ -23,7 +23,7 @@ nav a:hover { background: var(--raise); color: var(--accent); }
 
 header { padding: 60px 0 44px; background: var(--band); color: #fff; }
 h1 { max-width: 11ch; font-size: clamp(2.900rem, 9vw, 6.200rem); font-weight: 800; line-height: .95; letter-spacing: -.032em; }
-.shelf { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 24px 14px; margin: 52px 0 0; padding: 0; list-style: none; }
+.shelf { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px 14px; margin: 52px 0 0; padding: 0; list-style: none; }
 .shelf a { display: block; text-align: center; font-size: .9rem; line-height: 1.2; text-decoration: none; }
 .shelf img { display: block; width: 100%; max-width: 84px; height: auto; margin: 0 auto 9px; transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-6px); } .shelf a:hover span { text-decoration: underline; }
